@@ -27,7 +27,6 @@
             touch-action: manipulation;
         }
 
-        /* Header */
         .header {
             background: #0a2e23;
             padding: 15px 20px;
@@ -65,7 +64,6 @@
             font-weight: 400;
         }
 
-        /* Main Game Area */
         .game-section {
             padding: 20px 10px;
             display: flex;
@@ -183,7 +181,6 @@
             height: 24px;
         }
 
-        /* Board */
         .board-container {
             display: flex;
             flex-direction: column;
@@ -202,17 +199,15 @@
 
         .board-with-coords {
             display: flex;
-            align-items: center;
+            align-items: stretch;
             gap: 8px;
             width: 100%;
             justify-content: center;
         }
 
         .vertical-coords {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-around;
-            height: clamp(300px, 80vw, 720px);
+            display: grid;
+            grid-template-rows: repeat(8, 1fr);
             color: #c9a961;
             font-weight: 600;
             font-size: clamp(0.9em, 2.5vw, 1.3em);
@@ -302,6 +297,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: visibility 0s 0.1s;
         }
 
         .piece svg {
@@ -313,7 +309,7 @@
         }
 
         .piece.dragging {
-            opacity: 0.3;
+            visibility: hidden;
         }
 
         .dragging-piece {
@@ -351,7 +347,6 @@
             justify-content: center;
         }
 
-        /* Side Panel */
         .side-panel {
             background: linear-gradient(135deg, #0d3d2e 0%, #1a5c47 100%);
             border: 2px solid #c9a961;
@@ -480,7 +475,6 @@
             background: #d4b971;
         }
 
-        /* Modals */
         .modal {
             display: none;
             position: fixed;
@@ -572,7 +566,6 @@
             color: #c9a961;
         }
 
-        /* Feedback Modal */
         .feedback-modal {
             display: none;
             position: fixed;
@@ -667,7 +660,6 @@
             display: block;
         }
 
-        /* Feedback Floating Button */
         .feedback-fab {
             position: fixed;
             bottom: 20px;
@@ -700,7 +692,34 @@
             height: 18px;
         }
 
-        /* Tablet */
+        .sound-toggle {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 900;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c9a961 0%, #a88a4a 100%);
+            color: #0a2e23;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(201, 169, 97, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .sound-toggle:hover {
+            transform: translateY(-2px);
+        }
+
+        .sound-toggle svg {
+            width: 22px;
+            height: 22px;
+        }
+
         @media (max-width: 1200px) {
             .game-container {
                 grid-template-columns: 1fr;
@@ -727,7 +746,6 @@
             }
         }
 
-        /* Mobile */
         @media (max-width: 768px) {
             .header {
                 padding: 12px 15px;
@@ -749,7 +767,6 @@
                 gap: 10px;
             }
 
-            /* Компактные блоки игроков */
             .players-column {
                 flex-direction: row;
                 gap: 8px;
@@ -804,7 +821,6 @@
                 height: 18px;
             }
 
-            /* Доска по центру, без обрезания */
             .board-container {
                 width: 100%;
                 padding: 0;
@@ -829,8 +845,6 @@
             }
 
             .vertical-coords {
-                height: auto;
-                aspect-ratio: 1 / 8;
                 font-size: 0.85em;
                 padding: 0 3px;
             }
@@ -888,6 +902,13 @@
                 font-size: 0.85em;
             }
 
+            .sound-toggle {
+                bottom: 15px;
+                left: 15px;
+                width: 44px;
+                height: 44px;
+            }
+
             .feedback-modal-content {
                 height: 90vh;
                 width: 95%;
@@ -912,7 +933,6 @@
             }
         }
 
-        /* Small mobile */
         @media (max-width: 480px) {
             .logo-text {
                 font-size: 1em;
@@ -957,7 +977,6 @@
     </style>
 </head>
 <body>
-    <!-- Header -->
     <header class="header">
         <div class="logo">
             <svg class="logo-icon" viewBox="0 0 45 45">
@@ -975,7 +994,6 @@
         </div>
     </header>
 
-    <!-- Game Section -->
     <section class="game-section">
         <div class="game-container">
             <div class="players-column">
@@ -1035,7 +1053,6 @@
         </div>
     </section>
 
-    <!-- Feedback FAB -->
     <button class="feedback-fab" id="feedbackFab">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
@@ -1043,7 +1060,18 @@
         <span>Обратная связь</span>
     </button>
 
-    <!-- Feedback Modal with embedded Google Form -->
+    <button class="sound-toggle" id="soundToggle" title="Звук">
+        <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <svg id="soundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+    </button>
+
     <div class="feedback-modal" id="feedbackModal">
         <div class="feedback-modal-content">
             <div class="feedback-modal-header">
@@ -1062,7 +1090,6 @@
         </div>
     </div>
 
-    <!-- Promotion Modal -->
     <div class="modal" id="promotionModal">
         <div class="modal-content">
             <div class="modal-title">Превращение пешки</div>
@@ -1071,7 +1098,6 @@
         </div>
     </div>
 
-    <!-- Game Over Modal -->
     <div class="modal" id="gameOverModal">
         <div class="modal-content">
             <div class="game-over-icon" id="gameOverIcon">♔</div>
@@ -1082,7 +1108,177 @@
     </div>
 
     <script>
-        // Feedback modal logic
+        // ===== ЗВУКОВАЯ СИСТЕМА (в стиле chess.com) =====
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioCtx() {
+            if (!audioCtx) {
+                try {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                } catch (e) {
+                    return null;
+                }
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        // Создаёт короткий "деревянный" щелчок — как на chess.com
+        function playWoodenClick(volume = 0.4, pitch = 1.0) {
+            if (!soundEnabled) return;
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const filter = ctx.createBiquadFilter();
+
+            // Короткий шумовой импульс через фильтр — имитация деревянного стука
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(800 * pitch, now);
+            osc.frequency.exponentialRampToValueAtTime(200 * pitch, now + 0.05);
+
+            filter.type = 'bandpass';
+            filter.frequency.value = 600;
+            filter.Q.value = 2;
+
+            gain.gain.setValueAtTime(volume, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(now);
+            osc.stop(now + 0.1);
+        }
+
+        // Звук хода — мягкий деревянный стук
+        function playMoveSound() {
+            playWoodenClick(0.35, 1.0);
+        }
+
+        // Звук взятия — более громкий и низкий
+        function playCaptureSound() {
+            if (!soundEnabled) return;
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+
+            // Основной удар
+            const osc1 = ctx.createOscillator();
+            const gain1 = ctx.createGain();
+            osc1.type = 'triangle';
+            osc1.frequency.setValueAtTime(400, now);
+            osc1.frequency.exponentialRampToValueAtTime(100, now + 0.1);
+            gain1.gain.setValueAtTime(0.5, now);
+            gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+            osc1.connect(gain1);
+            gain1.connect(ctx.destination);
+            osc1.start(now);
+            osc1.stop(now + 0.2);
+
+            // Дополнительный "хруст"
+            const osc2 = ctx.createOscillator();
+            const gain2 = ctx.createGain();
+            osc2.type = 'sawtooth';
+            osc2.frequency.setValueAtTime(200, now);
+            osc2.frequency.exponentialRampToValueAtTime(80, now + 0.08);
+            gain2.gain.setValueAtTime(0.2, now);
+            gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+            osc2.connect(gain2);
+            gain2.connect(ctx.destination);
+            osc2.start(now);
+            osc2.stop(now + 0.15);
+        }
+
+        // Звук шаха — тревожный, короткий
+        function playCheckSound() {
+            if (!soundEnabled) return;
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+
+            // Два быстрых удара
+            [0, 0.12].forEach((delay, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(880, now + delay);
+                osc.frequency.exponentialRampToValueAtTime(440, now + delay + 0.1);
+                gain.gain.setValueAtTime(0.15, now + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.12);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + delay);
+                osc.stop(now + delay + 0.15);
+            });
+        }
+
+        // Звук мата — торжественный аккорд
+        function playCheckmateSound() {
+            if (!soundEnabled) return;
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+
+            // Аккорд C-major: C4, E4, G4, C5
+            const notes = [261.63, 329.63, 392.00, 523.25];
+            notes.forEach((freq, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                const start = now + i * 0.08;
+                gain.gain.setValueAtTime(0, start);
+                gain.gain.linearRampToValueAtTime(0.2, start + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.001, start + 0.8);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(start);
+                osc.stop(start + 1);
+            });
+        }
+
+        // Звук пата — мягкий, нейтральный
+        function playStalemateSound() {
+            if (!soundEnabled) return;
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.linearRampToValueAtTime(330, now + 0.5);
+            gain.gain.setValueAtTime(0.25, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.7);
+        }
+
+        // Переключатель звука
+        const soundToggle = document.getElementById('soundToggle');
+        const soundOnIcon = document.getElementById('soundOnIcon');
+        const soundOffIcon = document.getElementById('soundOffIcon');
+
+        soundToggle.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundOnIcon.style.display = soundEnabled ? 'block' : 'none';
+            soundOffIcon.style.display = soundEnabled ? 'none' : 'block';
+            if (soundEnabled) getAudioCtx();
+        });
+
+        document.addEventListener('click', () => { getAudioCtx(); }, { once: true });
+
+        // ===== ОБРАТНАЯ СВЯЗЬ =====
         const feedbackFab = document.getElementById('feedbackFab');
         const feedbackModal = document.getElementById('feedbackModal');
         const feedbackClose = document.getElementById('feedbackClose');
@@ -1098,20 +1294,16 @@
         }
 
         feedbackClose.addEventListener('click', closeFeedbackModal);
-
         feedbackModal.addEventListener('click', (e) => {
-            if (e.target === feedbackModal) {
-                closeFeedbackModal();
-            }
+            if (e.target === feedbackModal) closeFeedbackModal();
         });
-
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && feedbackModal.classList.contains('active')) {
                 closeFeedbackModal();
             }
         });
 
-        // SVG фигуры в стиле Staunton
+        // ===== ШАХМАТНЫЙ ДВИЖОК =====
         const PIECE_SVGS = {
             w: {
                 king: `<svg viewBox="0 0 45 45"><g fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff"/><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0"/></g></svg>`,
@@ -1450,12 +1642,24 @@
             gameState.moveHistory.push({ notation, color: gameState.turn });
             gameState.lastMove = { from: move.from, to: move.to };
             gameState.turn = enemyColor;
+
+            if (isCheckmate) {
+                playCheckmateSound();
+            } else if (inCheck) {
+                playCheckSound();
+            } else if (captured || move.enPassant) {
+                playCaptureSound();
+            } else {
+                playMoveSound();
+            }
+
             if (isCheckmate) {
                 gameState.gameOver = true;
                 const winner = gameState.turn === 'w' ? 'Чёрные' : 'Белые';
                 setTimeout(() => showGameOver('checkmate', `Мат! ${winner} победили!`), 300);
             } else if (!enemyHasMoves) {
                 gameState.gameOver = true;
+                playStalemateSound();
                 setTimeout(() => showGameOver('stalemate', 'Пат! Ничья.'), 300);
             }
             renderAll();
@@ -1488,6 +1692,7 @@
         let draggingElement = null;
         let dragStartSquare = null;
         let isDragging = false;
+        let originalPieceElement = null;
 
         function setStatus(message, type = '') {
             statusBar.textContent = message;
@@ -1633,12 +1838,18 @@
             selectedSquare = [row, col];
             legalMovesForSelected = getLegalMoves(row, col);
             renderBoard();
+            
+            // Находим оригинальный элемент фигуры и скрываем его полностью
+            const newSquare = chessBoardEl.querySelector(`[data-row="${row}"][data-col="${col}"]`);
+            originalPieceElement = newSquare?.querySelector('.piece');
+            if (originalPieceElement) {
+                originalPieceElement.style.visibility = 'hidden';
+            }
+            
             draggingElement = document.createElement('div');
             draggingElement.className = 'dragging-piece';
             draggingElement.innerHTML = PIECE_SVGS[piece.color][piece.type];
             document.body.appendChild(draggingElement);
-            const pieceEl = square.querySelector('.piece');
-            if (pieceEl) pieceEl.classList.add('dragging');
             isDragging = true;
             updateDragPosition(e);
             document.addEventListener('mousemove', handleDragMove);
@@ -1693,13 +1904,17 @@
             legalMovesForSelected = getLegalMoves(row, col);
             renderBoard();
             
+            // Скрываем оригинальную фигуру полностью
+            const newSquare = chessBoardEl.querySelector(`[data-row="${row}"][data-col="${col}"]`);
+            originalPieceElement = newSquare?.querySelector('.piece');
+            if (originalPieceElement) {
+                originalPieceElement.style.visibility = 'hidden';
+            }
+            
             draggingElement = document.createElement('div');
             draggingElement.className = 'dragging-piece';
             draggingElement.innerHTML = PIECE_SVGS[piece.color][piece.type];
             document.body.appendChild(draggingElement);
-            
-            const pieceEl = square.querySelector('.piece');
-            if (pieceEl) pieceEl.classList.add('dragging');
             
             isDragging = true;
             const touch = e.touches[0];
@@ -1745,6 +1960,11 @@
             if (draggingElement) { 
                 draggingElement.remove(); 
                 draggingElement = null; 
+            }
+            // Восстанавливаем видимость оригинальной фигуры (если она ещё на доске)
+            if (originalPieceElement) {
+                originalPieceElement.style.visibility = '';
+                originalPieceElement = null;
             }
             dragStartSquare = null;
             isDragging = false;
